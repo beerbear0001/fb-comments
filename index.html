@@ -33,7 +33,8 @@
   .cols.one-ru{grid-template-columns:1fr}
   .cols.one-ru .side-orig{display:none}
   .langlabel{font-size:11px;color:var(--sub);margin:0 0 4px 4px;letter-spacing:.04em}
-  .fb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap}
+  .fb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:normal}
+  .posttext{white-space:pre-wrap;margin:2px 0 0}
   .fb .who{display:flex;gap:10px;align-items:center;margin-bottom:8px;white-space:normal}
   .fb .who img{width:40px;height:40px;border-radius:50%}
   .fb .who .nm{font-weight:700;font-size:14px}
@@ -1297,7 +1298,7 @@ function colHTML(s, orig){
     <div class="fb">
       <div class="who"><img src="${s.post.avatar||"https://randomuser.me/api/portraits/lego/1.jpg"}">
         <div><div class="nm">${esc(s.post.name||who)}</div><div class="sub">Спонсируется · 🌐</div></div></div>
-      ${esc(t)}
+      <div class="posttext">${esc(t)}</div>
       <div class="cmts"><h3>Комментарии (${s.comments.length})</h3>
         ${s.comments.map(c=>cmtHTML(c,orig)).join("")}</div>
     </div></div>`;

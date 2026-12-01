@@ -104,7 +104,8 @@ window.SCENARIOS = [
     "likes": 29,
     "time": "48 мин",
     "text": "eu consegui. demorou umas 4 horas mas caiu na conta e não pediram documento nenhum",
-    "ru": "я вывела. шло часа 4, но пришло на счёт, и документов не просили"
+    "ru": "я вывела. шло часа 4, но пришло на счёт, и документов не просили",
+    "reply_to": 1
    },
    {
     "name": "Everton Silva",
@@ -190,7 +191,8 @@ window.SCENARIOS = [
     "likes": 26,
     "time": "48 мин",
     "text": "tirei semana passada. não é milagre, mas caiu certinho e sem burocracia",
-    "ru": "вывел на прошлой неделе. не чудо, но пришло ровно и без бюрократии"
+    "ru": "вывел на прошлой неделе. не чудо, но пришло ровно и без бюрократии",
+    "reply_to": 1
    },
    {
     "name": "Letícia Moreira",
@@ -276,7 +278,8 @@ window.SCENARIOS = [
     "likes": 24,
     "time": "48 мин",
     "text": "paga sim. saquei em um dia, caiu na conta, só pedem paciência",
-    "ru": "платит. вывела за день, деньги пришли, нужно только терпение"
+    "ru": "платит. вывела за день, деньги пришли, нужно только терпение",
+    "reply_to": 1
    },
    {
     "name": "Michele Alves",
@@ -362,7 +365,8 @@ window.SCENARIOS = [
     "likes": 30,
     "time": "48 мин",
     "text": "provo: saquei ontem, caiu em 5 horas. sem documento, sem enrolação",
-    "ru": "доказываю: вывел вчера, пришло за 5 часов. без документов и отписок"
+    "ru": "доказываю: вывел вчера, пришло за 5 часов. без документов и отписок",
+    "reply_to": 1
    },
    {
     "name": "Wesley Rocha",
@@ -448,7 +452,8 @@ window.SCENARIOS = [
     "likes": 23,
     "time": "48 мин",
     "text": "tirei. e o mais louco é que não caiu na hora, aí o cara acha que é golpe. mas cai",
-    "ru": "вывел. и самое дикое — пришло не сразу, и думаешь, что развод. но приходит"
+    "ru": "вывел. и самое дикое — пришло не сразу, и думаешь, что развод. но приходит",
+    "reply_to": 1
    },
    {
     "name": "Diego Martins",
@@ -534,7 +539,8 @@ window.SCENARIOS = [
     "likes": 27,
     "time": "48 мин",
     "text": "sacamos minha esposa e eu. nas duas vezes caiu, mas com horas de espera, tem que ter cabeça",
-    "ru": "вывели и жена, и я. оба раза пришло, но через часы ожидания, нужна голова"
+    "ru": "вывели и жена, и я. оба раза пришло, но через часы ожидания, нужна голова",
+    "reply_to": 1
    },
    {
     "name": "Everton Silva",
@@ -620,7 +626,8 @@ window.SCENARIOS = [
     "likes": 22,
     "time": "48 мин",
     "text": "é diferente no saque. tirei em um dia e caiu, só isso importa pra mim",
-    "ru": "отличается выводом. вывел за день и пришло — для меня только это важно"
+    "ru": "отличается выводом. вывел за день и пришло — для меня только это важно",
+    "reply_to": 1
    },
    {
     "name": "Bruno Cardoso",
@@ -706,7 +713,8 @@ window.SCENARIOS = [
     "likes": 26,
     "time": "48 мин",
     "text": "paga. saquei, caiu na conta e não pediram nada demais",
-    "ru": "платит. вывел, пришло на счёт, лишнего не требовали"
+    "ru": "платит. вывел, пришло на счёт, лишнего не требовали",
+    "reply_to": 1
    },
    {
     "name": "Sandra Regina",
@@ -792,7 +800,8 @@ window.SCENARIOS = [
     "likes": 25,
     "time": "48 мин",
     "text": "Ναι ρε συ, πήρα. Δεν είναι μαγικά, αλλά μπήκαν στην τράπεζα χωρίς χαρτιά.",
-    "ru": "Да, брат, получила. Не чудо, но деньги пришли в банк без бумаг."
+    "ru": "Да, брат, получила. Не чудо, но деньги пришли в банк без бумаг.",
+    "reply_to": 1
    },
    {
     "name": "Γιώργος Παπαδόπουλος",
@@ -1052,7 +1061,8 @@ window.SCENARIOS = [
     "likes": 23,
     "time": "48 мин",
     "text": "δεν ειναι απατη, πληρωνει. απλα θελει λιγο υπομονη στην αναληψη",
-    "ru": "не развод, платит. нужно только немного терпения с выводом"
+    "ru": "не развод, платит. нужно только немного терпения с выводом",
+    "reply_to": 1
    },
    {
     "name": "Ειρήνη Στεφάνου",
@@ -1304,7 +1314,7 @@ function listHTML(){
 function cmtHTML(c, orig){
   const t = orig ? c.text : c.ru;
   return `<div class="cmt"><img class="av" src="${c.avatar}" alt="">
-    <div><div class="bubble"><span class="nm">${esc(c.name)}${c.role?`<span class="role">${esc(c.role)}</span>`:""}</span>
+    <div><div class="bubble"><span class="nm">${c.reply_to!==undefined?"↳ ":""}${esc(c.name)}${c.role?`<span class="role">${esc(c.role)}</span>`:""}</span>
     <div class="txt">${esc(t)}</div></div>
     <div class="meta-c">${esc(c.time||"")} · Нравится · Ответить · <b>${c.likes||0}</b></div></div></div>`;
 }
